@@ -3,7 +3,7 @@ blueprint:
   description: |
     Blueprint for Ikea Bilresa Matter (button and scroll wheel for 3 different channels)
     Version: 2026-12 (adapted for Home Assistant 2026.12 syntax & hardened guards)
-    Info: https://community.home-assistant.io/t/ikea-bilresa-scroll-wheel-blueprint-matter/965365
+    Info: https://github.com/seebaer1976/home-assistant/blueprints/Ikea_bilresa_scroll_wheel_ha2026_12-v2.yaml
   domain: automation
 
   # input selectors
