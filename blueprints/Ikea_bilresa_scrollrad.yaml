@@ -4,8 +4,8 @@ blueprint:
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
     Betriebsmodi Licht/Audio/WLED pro Kanal
     
-    Version: 2026-12-30-v13
-    (Nur noch 3 Kanal-Sektionen mit eigenem Betriebsmodus je Kanal; Einstellungen separat)
+    Version: 2026-12-30-v14
+    (Klare Modus-Kennzeichnung in den Kanal-Inputs für bessere Übersicht)
     
     Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
@@ -35,34 +35,34 @@ blueprint:
                 - "Audio"
                 - "WLED"
         click_action_ch1:
-          name: "Licht – Kanal 1: Aktion bei <Klick>"
+          name: "[Licht] Kanal 1 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         double_click_action_ch1:
-          name: "Licht – Kanal 1: Aktion bei <Doppelklick>"
+          name: "[Licht] Kanal 1 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         triple_click_action_ch1:
-          name: "Licht – Kanal 1: Aktion bei <Dreifachklick>"
+          name: "[Licht] Kanal 1 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         long_click_action_ch1:
-          name: "Licht – Kanal 1: Aktion bei <Langdruck>"
+          name: "[Licht] Kanal 1 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         on_hold_action_ch1:
-          name: "Licht – Kanal 1: Aktion bei <Gedrückt halten>"
+          name: "[Licht] Kanal 1 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch1:
-          name: "Licht – Kanal 1: Ziel-Entität für Scrollrad (Licht)"
+          name: "[Licht] Kanal 1 – Ziel-Entität für Scrollrad (Licht)"
           description: "Licht-Entitäten für das Scrollrad dieses Kanals"
           selector:
             entity:
@@ -80,7 +80,7 @@ blueprint:
                 - "lights: color temp only"
                 - "lights: color hue only"
           default: "lights: dim"
-          name: "Licht – Kanal 1: Scrollrad-Modus"
+          name: "[Licht] Kanal 1 – Scrollrad-Modus"
           description: "Attribut der Ziel-Entität, das per Scrollrad gesteuert wird"
         scroll_wheel_mode_ext_ch1:
           selector:
@@ -89,7 +89,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Licht – Kanal 1: Scrollrad-Auswertung"
+          name: "[Licht] Kanal 1 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -97,34 +97,34 @@ blueprint:
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         audio_click_action_ch1:
-          name: "Audio – Kanal 1: Aktion bei <Klick>"
+          name: "[Audio] Kanal 1 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         audio_double_click_action_ch1:
-          name: "Audio – Kanal 1: Aktion bei <Doppelklick>"
+          name: "[Audio] Kanal 1 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         audio_triple_click_action_ch1:
-          name: "Audio – Kanal 1: Aktion bei <Dreifachklick>"
+          name: "[Audio] Kanal 1 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         audio_long_click_action_ch1:
-          name: "Audio – Kanal 1: Aktion bei <Langdruck>"
+          name: "[Audio] Kanal 1 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         audio_on_hold_action_ch1:
-          name: "Audio – Kanal 1: Aktion bei <Gedrückt halten>"
+          name: "[Audio] Kanal 1 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         audio_target_ch1:
-          name: "Audio – Kanal 1: Ziel-Entität"
+          name: "[Audio] Kanal 1 – Ziel-Entität"
           description: "Nur Audio-Entitäten (media_player, speaker, tts, remote)"
           default: []
           selector:
@@ -143,7 +143,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Audio – Kanal 1: Scrollrad-Auswertung"
+          name: "[Audio] Kanal 1 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -151,34 +151,34 @@ blueprint:
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         wled_click_action_ch1:
-          name: "WLED – Kanal 1: Aktion bei <Klick>"
+          name: "[WLED] Kanal 1 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         wled_double_click_action_ch1:
-          name: "WLED – Kanal 1: Aktion bei <Doppelklick>"
+          name: "[WLED] Kanal 1 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         wled_triple_click_action_ch1:
-          name: "WLED – Kanal 1: Aktion bei <Dreifachklick>"
+          name: "[WLED] Kanal 1 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         wled_long_click_action_ch1:
-          name: "WLED – Kanal 1: Aktion bei <Langdruck>"
+          name: "[WLED] Kanal 1 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         wled_on_hold_action_ch1:
-          name: "WLED – Kanal 1: Aktion bei <Gedrückt halten>"
+          name: "[WLED] Kanal 1 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         wled_target_ch1:
-          name: "WLED – Kanal 1: Ziel-Entität"
+          name: "[WLED] Kanal 1 – Ziel-Entität"
           description: "WLED-Lichtentitäten (Integration: wled)"
           default: []
           selector:
@@ -194,7 +194,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "WLED – Kanal 1: Scrollrad-Auswertung"
+          name: "[WLED] Kanal 1 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -216,34 +216,34 @@ blueprint:
                 - "Audio"
                 - "WLED"
         click_action_ch2:
-          name: "Licht – Kanal 2: Aktion bei <Klick>"
+          name: "[Licht] Kanal 2 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         double_click_action_ch2:
-          name: "Licht – Kanal 2: Aktion bei <Doppelklick>"
+          name: "[Licht] Kanal 2 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         triple_click_action_ch2:
-          name: "Licht – Kanal 2: Aktion bei <Dreifachklick>"
+          name: "[Licht] Kanal 2 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         long_click_action_ch2:
-          name: "Licht – Kanal 2: Aktion bei <Langdruck>"
+          name: "[Licht] Kanal 2 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         on_hold_action_ch2:
-          name: "Licht – Kanal 2: Aktion bei <Gedrückt halten>"
+          name: "[Licht] Kanal 2 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch2:
-          name: "Licht – Kanal 2: Ziel-Entität für Scrollrad (Licht)"
+          name: "[Licht] Kanal 2 – Ziel-Entität für Scrollrad (Licht)"
           description: "Licht-Entitäten für das Scrollrad dieses Kanals"
           selector:
             entity:
@@ -261,7 +261,7 @@ blueprint:
                 - "lights: color temp only"
                 - "lights: color hue only"
           default: "lights: dim"
-          name: "Licht – Kanal 2: Scrollrad-Modus"
+          name: "[Licht] Kanal 2 – Scrollrad-Modus"
           description: "Attribut der Ziel-Entität, das per Scrollrad gesteuert wird"
         scroll_wheel_mode_ext_ch2:
           selector:
@@ -270,7 +270,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Licht – Kanal 2: Scrollrad-Auswertung"
+          name: "[Licht] Kanal 2 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -278,34 +278,34 @@ blueprint:
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         audio_click_action_ch2:
-          name: "Audio – Kanal 2: Aktion bei <Klick>"
+          name: "[Audio] Kanal 2 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         audio_double_click_action_ch2:
-          name: "Audio – Kanal 2: Aktion bei <Doppelklick>"
+          name: "[Audio] Kanal 2 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         audio_triple_click_action_ch2:
-          name: "Audio – Kanal 2: Aktion bei <Dreifachklick>"
+          name: "[Audio] Kanal 2 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         audio_long_click_action_ch2:
-          name: "Audio – Kanal 2: Aktion bei <Langdruck>"
+          name: "[Audio] Kanal 2 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         audio_on_hold_action_ch2:
-          name: "Audio – Kanal 2: Aktion bei <Gedrückt halten>"
+          name: "[Audio] Kanal 2 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         audio_target_ch2:
-          name: "Audio – Kanal 2: Ziel-Entität"
+          name: "[Audio] Kanal 2 – Ziel-Entität"
           description: "Nur Audio-Entitäten (media_player, speaker, tts, remote)"
           default: []
           selector:
@@ -324,7 +324,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Audio – Kanal 2: Scrollrad-Auswertung"
+          name: "[Audio] Kanal 2 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -332,34 +332,34 @@ blueprint:
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         wled_click_action_ch2:
-          name: "WLED – Kanal 2: Aktion bei <Klick>"
+          name: "[WLED] Kanal 2 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         wled_double_click_action_ch2:
-          name: "WLED – Kanal 2: Aktion bei <Doppelklick>"
+          name: "[WLED] Kanal 2 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         wled_triple_click_action_ch2:
-          name: "WLED – Kanal 2: Aktion bei <Dreifachklick>"
+          name: "[WLED] Kanal 2 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         wled_long_click_action_ch2:
-          name: "WLED – Kanal 2: Aktion bei <Langdruck>"
+          name: "[WLED] Kanal 2 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         wled_on_hold_action_ch2:
-          name: "WLED – Kanal 2: Aktion bei <Gedrückt halten>"
+          name: "[WLED] Kanal 2 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         wled_target_ch2:
-          name: "WLED – Kanal 2: Ziel-Entität"
+          name: "[WLED] Kanal 2 – Ziel-Entität"
           description: "WLED-Lichtentitäten (Integration: wled)"
           default: []
           selector:
@@ -375,7 +375,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "WLED – Kanal 2: Scrollrad-Auswertung"
+          name: "[WLED] Kanal 2 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -397,34 +397,34 @@ blueprint:
                 - "Audio"
                 - "WLED"
         click_action_ch3:
-          name: "Licht – Kanal 3: Aktion bei <Klick>"
+          name: "[Licht] Kanal 3 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         double_click_action_ch3:
-          name: "Licht – Kanal 3: Aktion bei <Doppelklick>"
+          name: "[Licht] Kanal 3 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         triple_click_action_ch3:
-          name: "Licht – Kanal 3: Aktion bei <Dreifachklick>"
+          name: "[Licht] Kanal 3 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         long_click_action_ch3:
-          name: "Licht – Kanal 3: Aktion bei <Langdruck>"
+          name: "[Licht] Kanal 3 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         on_hold_action_ch3:
-          name: "Licht – Kanal 3: Aktion bei <Gedrückt halten>"
+          name: "[Licht] Kanal 3 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch3:
-          name: "Licht – Kanal 3: Ziel-Entität für Scrollrad (Licht)"
+          name: "[Licht] Kanal 3 – Ziel-Entität für Scrollrad (Licht)"
           description: "Licht-Entitäten für das Scrollrad dieses Kanals"
           selector:
             entity:
@@ -442,7 +442,7 @@ blueprint:
                 - "lights: color temp only"
                 - "lights: color hue only"
           default: "lights: dim"
-          name: "Licht – Kanal 3: Scrollrad-Modus"
+          name: "[Licht] Kanal 3 – Scrollrad-Modus"
           description: "Attribut der Ziel-Entität, das per Scrollrad gesteuert wird"
         scroll_wheel_mode_ext_ch3:
           selector:
@@ -451,7 +451,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Licht – Kanal 3: Scrollrad-Auswertung"
+          name: "[Licht] Kanal 3 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -459,34 +459,34 @@ blueprint:
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         audio_click_action_ch3:
-          name: "Audio – Kanal 3: Aktion bei <Klick>"
+          name: "[Audio] Kanal 3 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         audio_double_click_action_ch3:
-          name: "Audio – Kanal 3: Aktion bei <Doppelklick>"
+          name: "[Audio] Kanal 3 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         audio_triple_click_action_ch3:
-          name: "Audio – Kanal 3: Aktion bei <Dreifachklick>"
+          name: "[Audio] Kanal 3 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         audio_long_click_action_ch3:
-          name: "Audio – Kanal 3: Aktion bei <Langdruck>"
+          name: "[Audio] Kanal 3 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         audio_on_hold_action_ch3:
-          name: "Audio – Kanal 3: Aktion bei <Gedrückt halten>"
+          name: "[Audio] Kanal 3 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         audio_target_ch3:
-          name: "Audio – Kanal 3: Ziel-Entität"
+          name: "[Audio] Kanal 3 – Ziel-Entität"
           description: "Nur Audio-Entitäten (media_player, speaker, tts, remote)"
           default: []
           selector:
@@ -505,7 +505,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Audio – Kanal 3: Scrollrad-Auswertung"
+          name: "[Audio] Kanal 3 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
@@ -513,34 +513,34 @@ blueprint:
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         wled_click_action_ch3:
-          name: "WLED – Kanal 3: Aktion bei <Klick>"
+          name: "[WLED] Kanal 3 – Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         wled_double_click_action_ch3:
-          name: "WLED – Kanal 3: Aktion bei <Doppelklick>"
+          name: "[WLED] Kanal 3 – Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         wled_triple_click_action_ch3:
-          name: "WLED – Kanal 3: Aktion bei <Dreifachklick>"
+          name: "[WLED] Kanal 3 – Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         wled_long_click_action_ch3:
-          name: "WLED – Kanal 3: Aktion bei <Langdruck>"
+          name: "[WLED] Kanal 3 – Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         wled_on_hold_action_ch3:
-          name: "WLED – Kanal 3: Aktion bei <Gedrückt halten>"
+          name: "[WLED] Kanal 3 – Aktion bei <Gedrückt halten>"
           description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         wled_target_ch3:
-          name: "WLED – Kanal 3: Ziel-Entität"
+          name: "[WLED] Kanal 3 – Ziel-Entität"
           description: "WLED-Lichtentitäten (Integration: wled)"
           default: []
           selector:
@@ -556,7 +556,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "WLED – Kanal 3: Scrollrad-Auswertung"
+          name: "[WLED] Kanal 3 – Scrollrad-Auswertung"
           description: |
             <relaxed>: ein Aufruf nach dem Scrollen
             <instant>: mehrere Aufrufe während des Scrollens
