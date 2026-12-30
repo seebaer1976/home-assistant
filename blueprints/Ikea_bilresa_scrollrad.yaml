@@ -699,7 +699,8 @@ actions:
                                           {% if scroll_direction == 'right' %}
                                             {{ scroll_clicks * var_dim_step_pct }}
                                           {% else %}
-                                            {{ -1 * ([scroll_clicks * var_dim_step_pct, cur_pct - var_min_pct] | min | max(0)) }}
+                                            {% set step_down = [scroll_clicks * var_dim_step_pct, cur_pct - var_min_pct] | min %}
+                                            {{ -1 * ([step_down, 0] | max) }}
                                           {% endif %}
                                         transition: "{{ var_light_transition_duration }}"
                                   else:
