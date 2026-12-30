@@ -4,8 +4,8 @@ blueprint:
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
     Betriebsmodi Licht/Audio/WLED
     
-    Version: 2026-12-30-v9 
-    (Licht-Modi bereinigt, Klick- & Scrollrad-Aktionen in Audio & WLED)
+    Version: 2026-12-30-v11
+    (Eigene WLED-Einstellungen ergänzt: Übergangsdauer, Mindesthelligkeit, Preset/Playlist)
     
     Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
@@ -569,8 +569,8 @@ blueprint:
 
             Hinweis:
             Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
-    settings_section:
-      name: Einstellungen
+    light_settings_section:
+      name: "Einstellungen – Licht"
       collapsed: true
       input:
         dim_step_pct:
@@ -635,12 +635,10 @@ blueprint:
           selector:
             number:
               mode: box
-        settings_divider_light_audio:
-          name: "──────────────────────────────"
-          description: "Trenner zwischen Licht- und Audio-Einstellungen"
-          default: false
-          selector:
-            boolean:
+    audio_settings_section:
+      name: "Einstellungen – Audio"
+      collapsed: true
+      input:
         volume_step_pct:
           name: "Audio: Lautstärke-Schrittweite (%)"
           description: "Lautstärkeänderung in %"
@@ -664,6 +662,40 @@ blueprint:
           selector:
             number:
               mode: box
+    wled_settings_section:
+      name: "Einstellungen – WLED"
+      collapsed: true
+      input:
+        wled_transition_duration:
+          name: "WLED: Übergangsdauer (s)"
+          description: "Übergangsdauer für WLED-Strips beim Scrollen (0 = sofort, kein Nachziehen)"
+          default: 0
+          selector:
+            number:
+              mode: box
+              min: 0
+              max: 10
+              step: 0.1
+        wled_min_pct:
+          name: "WLED: Mindesthelligkeit (%)"
+          description: "Minimale Helligkeit in % beim Herunterdimmen von WLED-Entitäten"
+          default: 2
+          selector:
+            number:
+              mode: box
+              min: 0
+              max: 100
+              step: 1
+        wled_default_preset:
+          name: "WLED: Standard-Preset (ID)"
+          description: "Optionales WLED-Preset (0 = kein automatisches Preset)"
+          default: 0
+          selector:
+            number:
+              mode: box
+              min: 0
+              max: 250
+              step: 1
 alias: IKEA BILRESA Scrollrad
 mode: queued
 max: 10
@@ -1004,19 +1036,20 @@ actions:
                                     brightness_step_pct: >-
                                       {% set cur_b = state_attr(repeat.item, 'brightness') | float(0) %}
                                       {% set cur_pct = cur_b * 100 / 255 %}
+                                      {% set min_p = var_wled_min_pct if var_operating_mode == 'WLED' else var_min_pct %}
                                       {% if scroll_direction == 'right' %}
                                         {{ scroll_clicks * var_dim_step_pct }}
                                       {% else %}
-                                        {% set step_down = [scroll_clicks * var_dim_step_pct, cur_pct - var_min_pct] | min %}
+                                        {% set step_down = [scroll_clicks * var_dim_step_pct, cur_pct - min_p] | min %}
                                         {{ -1 * ([step_down, 0] | max) }}
                                       {% endif %}
-                                    transition: "{{ 0 if var_operating_mode == 'WLED' else var_light_transition_duration }}"
+                                    transition: "{{ var_wled_transition_duration if var_operating_mode == 'WLED' else var_light_transition_duration }}"
                               else:
                                 - action: light.turn_on
                                   target:
                                     entity_id: "{{ repeat.item }}"
                                   data:
-                                    transition: "{{ 0 if var_operating_mode == 'WLED' else var_light_transition_duration }}"
+                                    transition: "{{ var_wled_transition_duration if var_operating_mode == 'WLED' else var_light_transition_duration }}"
 
                     # lights: color temp
                     - conditions:
@@ -1137,6 +1170,9 @@ variables:
   var_max_color_temp: !input max_color_temp
   var_color_temp_step: !input color_temp_step
   var_light_transition_duration: !input light_transition_duration
+  var_wled_transition_duration: !input wled_transition_duration
+  var_wled_min_pct: !input wled_min_pct
+  var_wled_default_preset: !input wled_default_preset
   var_volume_step_pct: !input volume_step_pct
   var_volume_max_pct: !input volume_max_pct
   var_volume_use_up_down_for_instant: !input volume_use_up_down_for_instant
