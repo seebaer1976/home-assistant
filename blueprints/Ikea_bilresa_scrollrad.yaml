@@ -4,7 +4,7 @@ blueprint:
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
     Version: 2026-12 (angepasst an Home Assistant 2026.12 Syntax & abgesicherte Templates)
 
-    Version: 2026-12-30-v4
+    Version: 2026-12-30-v5
     
     Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
@@ -409,41 +409,10 @@ blueprint:
             number:
               mode: box
 
-    global_misc_setting:
-      name: Sonstige Einstellungen
-      collapsed: true
-      input:
-        auto_reset_time_input_select_helpers:
-          name: Auto-Reset-Zeit für input_select-Helfer (s)
-          description: |
-            Setzt input_select-Helfer nach Ablauf (> 0) auf den ersten Eintrag zurück
-          default: 0
-          selector:
-            number:
-              mode: box
-              step: 60
-        on_hold_delay:
-          name: Halteverzögerung (s)
-          description: Verzögerung zwischen Aktionen bei gedrückter Taste
-          default: 0.1
-          selector:
-            number:
-              mode: box
-              step: 0.1
-        max_queued_automation_calls:
-          name: Max. wartende Automatisierungsaufrufe
-          description: |
-            Erhöhen, wenn in Sonderfällen mehr Aufrufe in der Warteschlange liegen sollen
-          default: 10
-          selector:
-            number:
-              mode: box
-              step: 1
-
 # automation logic (Home Assistant 2026.12 plural top-level keys)
 alias: ikea BILRESA Scrollrad
 mode: queued
-max: !input max_queued_automation_calls
+max: 10
 max_exceeded: silent
 
 triggers:
@@ -544,19 +513,6 @@ actions:
         {% elif trigger.id in ['button_ch3', 'scroll_left_ch3', 'scroll_right_ch3', 'scroll_left_ext_ch3', 'scroll_right_ext_ch3'] %}
           ch3
         {% endif %}
-  - if: "{{ var_reset_time_input_select_helpers > 0 and last_triggered_seconds > var_reset_time_input_select_helpers }}"
-    then:
-      - repeat:
-          for_each:
-            - "ch1"
-            - "ch2"
-            - "ch3"
-          sequence:
-            - if: "{{ vars['scroll_wheel_mode_dynamic_' ~ repeat.item] is not none and vars['scroll_wheel_mode_dynamic_' ~ repeat.item] | length > 0 }}"
-              then:
-                - action: input_select.select_first
-                  target:
-                    entity_id: "{{ vars['scroll_wheel_mode_dynamic_' ~ repeat.item] }}"
   - choose:
       # button click
       - conditions:
@@ -614,7 +570,7 @@ actions:
                   while: "{{ repeat.index < 100 and state_attr(var_button_ch1, 'event_type') == 'long_press' }}"
                   sequence:
                     - sequence: !input on_hold_action_ch1
-                    - delay: "{{ var_on_hold_delay }}"
+                    - delay: 0.1
           - if: "{{ channel == 'ch2' }}"
             then:
               - sequence: !input long_click_action_ch2
@@ -622,7 +578,7 @@ actions:
                   while: "{{ repeat.index < 100 and state_attr(var_button_ch2, 'event_type') == 'long_press' }}"
                   sequence:
                     - sequence: !input on_hold_action_ch2
-                    - delay: "{{ var_on_hold_delay }}"
+                    - delay: 0.1
           - if: "{{ channel == 'ch3' }}"
             then:
               - sequence: !input long_click_action_ch3
@@ -630,7 +586,7 @@ actions:
                   while: "{{ repeat.index < 100 and state_attr(var_button_ch3, 'event_type') == 'long_press' }}"
                   sequence:
                     - sequence: !input on_hold_action_ch3
-                    - delay: "{{ var_on_hold_delay }}"
+                    - delay: 0.1
 
       # scroll wheel actions
       - conditions:
@@ -721,14 +677,21 @@ actions:
                                    or (scroll_wheel_mode == 'lights: color temp and color hue'
                                        and state_attr(repeat.item, 'color_temp_kelvin') is not none) }}
                           sequence:
-                            - action: script.light_color_temp_helper
+                            - action: light.turn_on
+                              target:
+                                entity_id: "{{ repeat.item }}"
                               data:
-                                mode: "{{ iif(scroll_direction == 'left', 'down', 'up') }}"
-                                min_color_temp: "{{ var_min_color_temp }}"
-                                max_color_temp: "{{ var_max_color_temp }}"
-                                color_temp_step: "{{ var_color_temp_step * scroll_clicks }}"
-                                target_light: "{{ repeat.item }}"
-                                light_transition_duration: "{{ var_light_transition_duration }}"
+                                transition: "{{ var_light_transition_duration }}"
+                                color_temp_kelvin: >-
+                                  {% set cur_k = state_attr(repeat.item, 'color_temp_kelvin') %}
+                                  {% set step_k = var_color_temp_step * scroll_clicks %}
+                                  {% if cur_k is none %}
+                                    {{ var_max_color_temp }}
+                                  {% elif scroll_direction == 'left' %}
+                                    {{ [cur_k - step_k, var_min_color_temp] | max }}
+                                  {% else %}
+                                    {{ [cur_k + step_k, var_max_color_temp] | min }}
+                                  {% endif %}
 
                         # lights: color hue
                         - conditions:
@@ -738,13 +701,22 @@ actions:
                                    or (scroll_wheel_mode == 'lights: color temp and color hue'
                                        and state_attr(repeat.item, 'color_temp_kelvin') is none) }}
                           sequence:
-                            - action: script.light_color_hs_helper
+                            - action: light.turn_on
+                              target:
+                                entity_id: "{{ repeat.item }}"
                               data:
-                                target_light: "{{ repeat.item }}"
-                                light_transition_duration: "{{ var_light_transition_duration }}"
-                                color_hue_step: "{{ var_color_hue_step * scroll_clicks }}"
-                                color_saturation: "{{ var_color_saturation }}"
-                                mode: "{{ iif(scroll_direction == 'left', 'down', 'up') }}"
+                                transition: "{{ var_light_transition_duration }}"
+                                hs_color:
+                                  - >-
+                                    {% set hs = state_attr(repeat.item, 'hs_color') %}
+                                    {% set cur_h = (hs[0] if hs is not none and hs | length > 0 else 0) | float(0) %}
+                                    {% set step_h = var_color_hue_step * scroll_clicks %}
+                                    {% if scroll_direction == 'left' %}
+                                      {{ (cur_h - step_h) % 360 }}
+                                    {% else %}
+                                      {{ (cur_h + step_h) % 360 }}
+                                    {% endif %}
+                                  - "{{ var_color_saturation | float(100) }}"
 
                         # media: volume control
                         - conditions:
@@ -806,13 +778,9 @@ variables:
   var_max_color_temp: !input max_color_temp
   var_color_temp_step: !input color_temp_step
   var_light_transition_duration: !input light_transition_duration
-  var_on_hold_delay: !input on_hold_delay
   var_volume_step_pct: !input volume_step_pct
   var_volume_max_pct: !input volume_max_pct
   var_volume_use_up_down_for_instant: !input volume_use_up_down_for_instant
-  var_reset_time_input_select_helpers: !input auto_reset_time_input_select_helpers
-  last_triggered_seconds: >-
-    {{ as_timestamp(now()) - as_timestamp(this.attributes.last_triggered, 0) }}
 
 trigger_variables:
   var_remote: !input remote
