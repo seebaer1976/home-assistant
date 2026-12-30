@@ -2,14 +2,13 @@ blueprint:
   name: ikea BILRESA Scrollrad
   description: |
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
-    Version: 2026-12 (angepasst an Home Assistant 2026.12 Syntax & abgesicherte Templates)
-
-    Version: 2026-12-30-v5
+    (Betriebsmodi Licht/Audio/WLED, Audio-Entitätenfilter, Einstellungen-Reiter)
+    
+    Version: 2026-12-30-v6 
     
     Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
 
-  # input selectors
   input:
     remote:
       name: Fernbedienung
@@ -21,9 +20,20 @@ blueprint:
             model: BILRESA scroll wheel
             integration: matter
 
-    # input selectors: channel 1
+    operating_mode:
+      name: Betriebsmodus
+      description: "Legt fest, wie das Scrollrad und die Ziel-Entitäten der Kanäle 1–3 verwendet werden"
+      default: "Licht"
+      selector:
+        select:
+          options:
+            - "Licht"
+            - "Audio"
+            - "WLED"
+
+    # Kanal 1 (Standard / Licht)
     channel1_section:
-      name: Kanal 1
+      name: "Kanal 1 (Licht)"
       collapsed: true
       input:
         click_action_ch1:
@@ -49,12 +59,12 @@ blueprint:
             action: {}
         on_hold_action_ch1:
           name: "Kanal 1: Aktion bei <Gedrückt halten>"
-          description: "Wiederholt die Aktion, solange die Taste gehalten wird (siehe auch Halteverzögerung)"
+          description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch1:
-          name: "Kanal 1: Ziel-Entität für Scrollrad"
+          name: "Kanal 1: Ziel-Entität für Scrollrad (Licht)"
           description: |
             Licht oder Medienplayer für das Scrollrad dieses Kanals
             - leer lassen für <user defined>
@@ -79,7 +89,7 @@ blueprint:
                 - "user defined"
           default: "lights: dim"
           name: "Kanal 1: Scrollrad-Modus"
-          description: "Select attribute of target entity controlled by scroll wheel"
+          description: "Attribut der Ziel-Entität, das per Scrollrad gesteuert wird"
         scroll_wheel_mode_dynamic_ch1:
           selector:
             entity:
@@ -118,9 +128,9 @@ blueprint:
           selector:
             action: {}
 
-    # input selectors: channel 2
+    # Kanal 2 (Standard / Licht)
     channel2_section:
-      name: Kanal 2
+      name: "Kanal 2 (Licht)"
       collapsed: true
       input:
         click_action_ch2:
@@ -146,12 +156,12 @@ blueprint:
             action: {}
         on_hold_action_ch2:
           name: "Kanal 2: Aktion bei <Gedrückt halten>"
-          description: "Wiederholt die Aktion, solange die Taste gehalten wird (siehe auch Halteverzögerung)"
+          description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch2:
-          name: "Kanal 2: Ziel-Entität für Scrollrad"
+          name: "Kanal 2: Ziel-Entität für Scrollrad (Licht)"
           description: |
             Licht oder Medienplayer für das Scrollrad dieses Kanals
             - leer lassen für <user defined>
@@ -176,7 +186,7 @@ blueprint:
                 - "user defined"
           default: "lights: dim"
           name: "Kanal 2: Scrollrad-Modus"
-          description: "Select attribute of target entity controlled by scroll wheel"
+          description: "Attribut der Ziel-Entität, das per Scrollrad gesteuert wird"
         scroll_wheel_mode_dynamic_ch2:
           selector:
             entity:
@@ -199,11 +209,11 @@ blueprint:
           default: "relaxed"
           name: "Kanal 2: Scrollrad-Auswertung"
           description: |
-            - <relaxed>: one action call after scrolling
-            - <instant>: many action calls while scrolling
+            <relaxed>: ein Aufruf nach dem Scrollen
+            <instant>: mehrere Aufrufe während des Scrollens
 
-            Beware:
-            - for <instant> mode the 9 hidden sensor entities of Bilresa device have to be enabled
+            Hinweis:
+            Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         scroll_wheel_user_action_ch2:
           name: "Kanal 2: Benutzerdefinierte Scrollrad-Aktion"
           description: |
@@ -215,9 +225,9 @@ blueprint:
           selector:
             action: {}
 
-    # input selectors: channel 3
+    # Kanal 3 (Standard / Licht)
     channel3_section:
-      name: Kanal 3
+      name: "Kanal 3 (Licht)"
       collapsed: true
       input:
         click_action_ch3:
@@ -243,12 +253,12 @@ blueprint:
             action: {}
         on_hold_action_ch3:
           name: "Kanal 3: Aktion bei <Gedrückt halten>"
-          description: "Wiederholt die Aktion, solange die Taste gehalten wird (siehe auch Halteverzögerung)"
+          description: "Wiederholt die Aktion, solange die Taste gehalten wird (Halteverzögerung: 0,1 s)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch3:
-          name: "Kanal 3: Ziel-Entität für Scrollrad"
+          name: "Kanal 3: Ziel-Entität für Scrollrad (Licht)"
           description: |
             Licht oder Medienplayer für das Scrollrad dieses Kanals
             - leer lassen für <user defined>
@@ -273,7 +283,7 @@ blueprint:
                 - "user defined"
           default: "lights: dim"
           name: "Kanal 3: Scrollrad-Modus"
-          description: "Select attribute of target entity controlled by scroll wheel"
+          description: "Attribut der Ziel-Entität, das per Scrollrad gesteuert wird"
         scroll_wheel_mode_dynamic_ch3:
           selector:
             entity:
@@ -296,11 +306,11 @@ blueprint:
           default: "relaxed"
           name: "Kanal 3: Scrollrad-Auswertung"
           description: |
-            - <relaxed>: one action call after scrolling
-            - <instant>: many action calls while scrolling
+            <relaxed>: ein Aufruf nach dem Scrollen
+            <instant>: mehrere Aufrufe während des Scrollens
 
-            Beware:
-            - for <instant> mode the 9 hidden sensor entities of Bilresa device have to be enabled
+            Hinweis:
+            Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         scroll_wheel_user_action_ch3:
           name: "Kanal 3: Benutzerdefinierte Scrollrad-Aktion"
           description: |
@@ -312,88 +322,166 @@ blueprint:
           selector:
             action: {}
 
-    # input selectors: global settings for all channels
-    global_light_setting:
-      name: Globale Lichteinstellungen
+    # Audio-Zielentitäten (Kanal 1–3, nur Audio-Domains)
+    audio_targets_section:
+      name: "Audio (Kanäle 1–3)"
       collapsed: true
       input:
+        audio_target_ch1:
+          name: "Audio Kanal 1: Ziel-Entität"
+          description: "Nur Audio-Entitäten (media_player, speaker, tts, remote)"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain:
+                  - media_player
+                  - speaker
+                  - tts
+                  - remote
+        audio_target_ch2:
+          name: "Audio Kanal 2: Ziel-Entität"
+          description: "Nur Audio-Entitäten (media_player, speaker, tts, remote)"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain:
+                  - media_player
+                  - speaker
+                  - tts
+                  - remote
+        audio_target_ch3:
+          name: "Audio Kanal 3: Ziel-Entität"
+          description: "Nur Audio-Entitäten (media_player, speaker, tts, remote)"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain:
+                  - media_player
+                  - speaker
+                  - tts
+                  - remote
+
+    # WLED-Zielentitäten (Kanal 1–3)
+    wled_targets_section:
+      name: "WLED (Kanäle 1–3)"
+      collapsed: true
+      input:
+        wled_target_ch1:
+          name: "WLED Kanal 1: Ziel-Entität"
+          description: "WLED-Lichtentitäten (Integration: wled)"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - integration: wled
+                  domain: light
+        wled_target_ch2:
+          name: "WLED Kanal 2: Ziel-Entität"
+          description: "WLED-Lichtentitäten (Integration: wled)"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - integration: wled
+                  domain: light
+        wled_target_ch3:
+          name: "WLED Kanal 3: Ziel-Entität"
+          description: "WLED-Lichtentitäten (Integration: wled)"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - integration: wled
+                  domain: light
+
+    # Einstellungen (Licht und Audio getrennt in einem Reiter)
+    settings_section:
+      name: Einstellungen
+      collapsed: true
+      input:
+        # Unterbereich: Licht
         dim_step_pct:
-          name: Dimm-Schrittweite (%)
+          name: "Licht: Dimm-Schrittweite (%)"
           description: "Helligkeitsänderung in %"
           default: 10
           selector:
             number:
               mode: box
         dim_min_pct:
-          name: Mindesthelligkeit (%)
+          name: "Licht: Mindesthelligkeit (%)"
           description: "Minimale Helligkeit in %"
           default: 5
           selector:
             number:
               mode: box
         dim_turns_lights_on:
-          name: Dimmen schaltet Licht ein
-          description: |
-            Erlaubt es dem Scrollrad (Modus: Dimmen), Lichter einzuschalten
+          name: "Licht: Dimmen schaltet Licht ein"
+          description: "Erlaubt es dem Scrollrad (Modus: Dimmen), Lichter einzuschalten"
           default: false
           selector:
             boolean:
         min_color_temp:
-          name: Minimale Farbtemperatur (K)
+          name: "Licht: Minimale Farbtemperatur (K)"
           description: "Minimale Farbtemperatur in Kelvin (für color_mode = color_temp)"
           default: 2200
           selector:
             number:
               mode: box
         max_color_temp:
-          name: Maximale Farbtemperatur (K)
+          name: "Licht: Maximale Farbtemperatur (K)"
           description: "Maximale Farbtemperatur in Kelvin (für color_mode = color_temp)"
           default: 4000
           selector:
             number:
               mode: box
         color_temp_step:
-          name: Farbtemperatur-Schrittweite (K)
+          name: "Licht: Farbtemperatur-Schrittweite (K)"
           description: "Änderung der Farbtemperatur in Kelvin (für color_mode = color_temp)"
           default: 100
           selector:
             number:
               mode: box
         color_hue_step:
-          name: Farbton-Schrittweite (°)
+          name: "Licht: Farbton-Schrittweite (°)"
           description: "Änderung des Farbtons in Grad (0..360) (für color_mode = color_hue)"
           default: 6
           selector:
             number:
               mode: box
         color_saturation:
-          name: Farbsättigung (%)
+          name: "Licht: Farbsättigung (%)"
           description: "Farbsättigung in % (für color_mode = color_hue)"
           default: 100
           selector:
             number:
               mode: box
         light_transition_duration:
-          name: Übergangsdauer (s)
-          description: "Steuert die Dauer von Lichtübergängen"
+          name: "Licht: Übergangsdauer (s)"
+          description: "Steuert die Dauer von Lichtübergängen (bei WLED ggf. 0)"
           default: 0.5
           selector:
             number:
               mode: box
 
-    global_media_setting:
-      name: Globale Medieneinstellungen
-      collapsed: true
-      input:
+        # Unterbereich: Audio
         volume_step_pct:
-          name: Lautstärke-Schrittweite (%)
+          name: "Audio: Lautstärke-Schrittweite (%)"
           description: "Lautstärkeänderung in %"
           default: 3.5
           selector:
             number:
               mode: box
         volume_use_up_down_for_instant:
-          name: "Medienplayer: volume_up/volume_down im <instant>-Modus nutzen"
+          name: "Audio: volume_up/volume_down im <instant>-Modus nutzen"
           description: |
             Nutzt im <instant>-Modus standardmäßig volume_up/volume_down statt der Schrittweite in %.
 
@@ -402,7 +490,7 @@ blueprint:
           selector:
             boolean:
         volume_max_pct:
-          name: Maximale Lautstärke (%)
+          name: "Audio: Maximale Lautstärke (%)"
           description: "Maximale Lautstärke in %"
           default: 70
           selector:
@@ -612,8 +700,20 @@ actions:
                 {% else %}
                   right
                 {% endif %}
+              active_targets: >-
+                {% if var_operating_mode == 'Audio' %}
+                  {{ vars['audio_targets_' ~ channel] }}
+                {% elif var_operating_mode == 'WLED' %}
+                  {{ vars['wled_targets_' ~ channel] }}
+                {% else %}
+                  {{ vars['targets_entities_' ~ channel] }}
+                {% endif %}
               scroll_wheel_mode: >-
-                {% if vars['scroll_wheel_mode_' ~ channel] != 'dynamic: choose from input_select' %}
+                {% if var_operating_mode == 'Audio' %}
+                  media: volume control
+                {% elif var_operating_mode == 'WLED' %}
+                  lights: dim
+                {% elif vars['scroll_wheel_mode_' ~ channel] != 'dynamic: choose from input_select' %}
                   {{ vars['scroll_wheel_mode_' ~ channel] }}
                 {% else %}
                   {{ states(vars['scroll_wheel_mode_dynamic_' ~ channel]) }}
@@ -630,7 +730,7 @@ actions:
                 then: !input scroll_wheel_user_action_ch3
             else:
               - repeat:
-                  for_each: "{{ vars['targets_entities_' ~ channel] }}"
+                  for_each: "{{ active_targets }}"
                   sequence:
                     - choose:
                         # lights: dim
@@ -661,13 +761,13 @@ actions:
                                             {% set step_down = [scroll_clicks * var_dim_step_pct, cur_pct - var_min_pct] | min %}
                                             {{ -1 * ([step_down, 0] | max) }}
                                           {% endif %}
-                                        transition: "{{ var_light_transition_duration }}"
+                                        transition: "{{ 0 if var_operating_mode == 'WLED' else var_light_transition_duration }}"
                                   else:
                                     - action: light.turn_on
                                       target:
                                         entity_id: "{{ repeat.item }}"
                                       data:
-                                        transition: "{{ var_light_transition_duration }}"
+                                        transition: "{{ 0 if var_operating_mode == 'WLED' else var_light_transition_duration }}"
 
                         # lights: color temp
                         - conditions:
@@ -723,7 +823,7 @@ actions:
                             - condition: template
                               value_template: >-
                                 {{ scroll_wheel_mode == 'media: volume control'
-                                   and (is_state(repeat.item, 'playing') or is_state(repeat.item, 'on')) }}
+                                   and (is_state(repeat.item, 'playing') or is_state(repeat.item, 'on') or is_state(repeat.item, 'idle') or is_state(repeat.item, 'paused')) }}
                           sequence:
                             - if:
                                 - condition: template
@@ -756,10 +856,17 @@ actions:
                                             entity_id: "{{ repeat.item }}"
 
 variables:
+  var_operating_mode: !input operating_mode
   vars:
     targets_entities_ch1: !input scroll_wheel_target_ch1
     targets_entities_ch2: !input scroll_wheel_target_ch2
     targets_entities_ch3: !input scroll_wheel_target_ch3
+    audio_targets_ch1: !input audio_target_ch1
+    audio_targets_ch2: !input audio_target_ch2
+    audio_targets_ch3: !input audio_target_ch3
+    wled_targets_ch1: !input wled_target_ch1
+    wled_targets_ch2: !input wled_target_ch2
+    wled_targets_ch3: !input wled_target_ch3
     scroll_wheel_mode_ch1: !input scroll_wheel_mode_ch1
     scroll_wheel_mode_ch2: !input scroll_wheel_mode_ch2
     scroll_wheel_mode_ch3: !input scroll_wheel_mode_ch3
