@@ -3,6 +3,9 @@ blueprint:
   description: |
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
     Version: 2026-12 (angepasst an Home Assistant 2026.12 Syntax & abgesicherte Templates)
+
+    Version: 2026-12-30-v4
+    
     Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
 
