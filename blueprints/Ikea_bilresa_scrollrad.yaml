@@ -1,16 +1,16 @@
 blueprint:
   name: ikea BILRESA Scrollrad
   description: |
-    Blueprint for Ikea Bilresa Matter (button and scroll wheel for 3 different channels)
-    Version: 2026-12 (adapted for Home Assistant 2026.12 syntax & hardened guards)
-    Info: https://github.com/seebaer1976/home-assistant/blueprints/Ikea_bilresa_scroll_wheel_ha2026_12-v2.yaml
+    Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
+    Version: 2026-12 (angepasst an Home Assistant 2026.12 Syntax & abgesicherte Templates)
+    Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
 
   # input selectors
   input:
     remote:
-      name: Remote
-      description: "Ikea Bilresa scroll wheel remote control"
+      name: Fernbedienung
+      description: "IKEA BILRESA Scrollrad-Fernbedienung"
       selector:
         device:
           filter:
@@ -20,41 +20,41 @@ blueprint:
 
     # input selectors: channel 1
     channel1_section:
-      name: Channel 1
+      name: Kanal 1
       collapsed: true
       input:
         click_action_ch1:
-          name: "Channel 1: <click> action"
+          name: "Kanal 1: Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         double_click_action_ch1:
-          name: "Channel 1: <double-click> action"
+          name: "Kanal 1: Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         triple_click_action_ch1:
-          name: "Channel 1: <triple-click> action"
+          name: "Kanal 1: Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         long_click_action_ch1:
-          name: "Channel 1: <long-click> action"
+          name: "Kanal 1: Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         on_hold_action_ch1:
-          name: "Channel 1: <on-hold> action"
-          description: "repeat action until button is released, see also on_hold_delay"
+          name: "Kanal 1: Aktion bei <Gedrückt halten>"
+          description: "Wiederholt die Aktion, solange die Taste gehalten wird (siehe auch Halteverzögerung)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch1:
-          name: "Channel 1: Scroll wheel target entity"
+          name: "Kanal 1: Ziel-Entität für Scrollrad"
           description: |
-            Light or media player to be controlled by scroll wheel for channel 1
-            - empty for <user defined> scroll wheel mode
+            Licht oder Medienplayer für das Scrollrad dieses Kanals
+            - leer lassen für <user defined>
           selector:
             entity:
               multiple: true
@@ -75,7 +75,7 @@ blueprint:
                 - "dynamic: choose from input_select"
                 - "user defined"
           default: "lights: dim"
-          name: "Channel 1: Scroll wheel mode"
+          name: "Kanal 1: Scrollrad-Modus"
           description: "Select attribute of target entity controlled by scroll wheel"
         scroll_wheel_mode_dynamic_ch1:
           selector:
@@ -84,10 +84,10 @@ blueprint:
                 domain:
                   - input_select
           default:
-          name: "Channel 1: Scroll wheel mode input_select"
+          name: "Kanal 1: Auswahlhelfer (input_select) für Modus"
           description: |-
-            For scroll wheel mode <dynamic> only, leave empty otherwise.
-            Create and choose an 'input_select' containing the scroll wheel modes you want to choose from dynamically, e.g.
+            Nur für den Modus <dynamic>, sonst leer lassen.
+            Wähle einen input_select-Helfer mit den gewünschten Modi, z. B.:
             - "lights: dim"
             - "lights: color temp only"
         scroll_wheel_mode_ext_ch1:
@@ -97,61 +97,61 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Channel 1: Scroll wheel evaluation mode"
+          name: "Kanal 1: Scrollrad-Auswertung"
           description: |
-            <relaxed>: one action call after scrolling
-            <instant>: many action calls while scrolling
+            <relaxed>: ein Aufruf nach dem Scrollen
+            <instant>: mehrere Aufrufe während des Scrollens
 
-            Beware:
-            for <instant> mode the 9 hidden sensor entities of Bilresa device have to be enabled
+            Hinweis:
+            Für <instant> müssen die 9 versteckten Sensor-Entitäten des BILRESA aktiviert sein
         scroll_wheel_user_action_ch1:
-          name: "Channel 1: User defined scroll wheel action"
+          name: "Kanal 1: Benutzerdefinierte Scrollrad-Aktion"
           description: |
-            For scroll wheel mode <user defined> only
-            Exposed variables:
-            - <scroll_clicks>: for <instant> mode always 1, for <relaxed> mode number between 1 to 8
-            - <scroll_direction>: 'left' or 'right'
+            Nur für den Modus <user defined>
+            Verfügbare Variablen:
+            - <scroll_clicks>: bei <instant> immer 1, bei <relaxed> ca. 1 bis 8
+            - <scroll_direction>: 'left' oder 'right'
           default: []
           selector:
             action: {}
 
     # input selectors: channel 2
     channel2_section:
-      name: Channel 2
+      name: Kanal 2
       collapsed: true
       input:
         click_action_ch2:
-          name: "Channel 2: <click> action"
+          name: "Kanal 2: Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         double_click_action_ch2:
-          name: "Channel 2: <double-click> action"
+          name: "Kanal 2: Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         triple_click_action_ch2:
-          name: "Channel 2: <triple-click> action"
+          name: "Kanal 2: Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         long_click_action_ch2:
-          name: "Channel 2: <long-click> action"
+          name: "Kanal 2: Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         on_hold_action_ch2:
-          name: "Channel 2: <on-hold> action"
-          description: "repeat action until button is released, see also on_hold_delay"
+          name: "Kanal 2: Aktion bei <Gedrückt halten>"
+          description: "Wiederholt die Aktion, solange die Taste gehalten wird (siehe auch Halteverzögerung)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch2:
-          name: "Channel 2: Scroll wheel target entity"
+          name: "Kanal 2: Ziel-Entität für Scrollrad"
           description: |
-            Light or media player to be controlled by scroll wheel for channel 2
-            - empty for <user defined> scroll wheel mode
+            Licht oder Medienplayer für das Scrollrad dieses Kanals
+            - leer lassen für <user defined>
           selector:
             entity:
               multiple: true
@@ -172,7 +172,7 @@ blueprint:
                 - "dynamic: choose from input_select"
                 - "user defined"
           default: "lights: dim"
-          name: "Channel 2: Scroll wheel mode"
+          name: "Kanal 2: Scrollrad-Modus"
           description: "Select attribute of target entity controlled by scroll wheel"
         scroll_wheel_mode_dynamic_ch2:
           selector:
@@ -181,10 +181,10 @@ blueprint:
                 domain:
                   - input_select
           default:
-          name: "Channel 2: Scroll wheel mode input_select"
+          name: "Kanal 2: Auswahlhelfer (input_select) für Modus"
           description: |-
-            For scroll wheel mode <dynamic> only, leave empty otherwise.
-            Create and choose an 'input_select' containing the scroll wheel modes you want to choose from dynamically, e.g.
+            Nur für den Modus <dynamic>, sonst leer lassen.
+            Wähle einen input_select-Helfer mit den gewünschten Modi, z. B.:
             - "lights: dim"
             - "lights: color temp only"
         scroll_wheel_mode_ext_ch2:
@@ -194,7 +194,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Channel 2: Scroll wheel evaluation mode"
+          name: "Kanal 2: Scrollrad-Auswertung"
           description: |
             - <relaxed>: one action call after scrolling
             - <instant>: many action calls while scrolling
@@ -202,53 +202,53 @@ blueprint:
             Beware:
             - for <instant> mode the 9 hidden sensor entities of Bilresa device have to be enabled
         scroll_wheel_user_action_ch2:
-          name: "Channel 2: User defined scroll wheel action"
+          name: "Kanal 2: Benutzerdefinierte Scrollrad-Aktion"
           description: |
-            For scroll wheel mode <user defined> only
-            Exposed variables:
-            - <scroll_clicks>: for <instant> mode always 1, for <relaxed> mode number between 1 to 8
-            - <scroll_direction>: 'left' or 'right'
+            Nur für den Modus <user defined>
+            Verfügbare Variablen:
+            - <scroll_clicks>: bei <instant> immer 1, bei <relaxed> ca. 1 bis 8
+            - <scroll_direction>: 'left' oder 'right'
           default: []
           selector:
             action: {}
 
     # input selectors: channel 3
     channel3_section:
-      name: Channel 3
+      name: Kanal 3
       collapsed: true
       input:
         click_action_ch3:
-          name: "Channel 3: <click> action"
+          name: "Kanal 3: Aktion bei <Klick>"
           default: []
           selector:
             action: {}
         double_click_action_ch3:
-          name: "Channel 3: <double-click> action"
+          name: "Kanal 3: Aktion bei <Doppelklick>"
           default: []
           selector:
             action: {}
         triple_click_action_ch3:
-          name: "Channel 3: <triple-click> action"
+          name: "Kanal 3: Aktion bei <Dreifachklick>"
           default: []
           selector:
             action: {}
         long_click_action_ch3:
-          name: "Channel 3: <long-click> action"
+          name: "Kanal 3: Aktion bei <Langdruck>"
           description: ""
           default: []
           selector:
             action: {}
         on_hold_action_ch3:
-          name: "Channel 3: <on-hold> action"
-          description: "repeat action until button is released, see also on_hold_delay"
+          name: "Kanal 3: Aktion bei <Gedrückt halten>"
+          description: "Wiederholt die Aktion, solange die Taste gehalten wird (siehe auch Halteverzögerung)"
           default: []
           selector:
             action: {}
         scroll_wheel_target_ch3:
-          name: "Channel 3: Scroll wheel target entity"
+          name: "Kanal 3: Ziel-Entität für Scrollrad"
           description: |
-            Light or media player to be controlled by scroll wheel for channel 3
-            - empty for <user defined> scroll wheel mode
+            Licht oder Medienplayer für das Scrollrad dieses Kanals
+            - leer lassen für <user defined>
           selector:
             entity:
               multiple: true
@@ -269,7 +269,7 @@ blueprint:
                 - "dynamic: choose from input_select"
                 - "user defined"
           default: "lights: dim"
-          name: "Channel 3: Scroll wheel mode"
+          name: "Kanal 3: Scrollrad-Modus"
           description: "Select attribute of target entity controlled by scroll wheel"
         scroll_wheel_mode_dynamic_ch3:
           selector:
@@ -278,10 +278,10 @@ blueprint:
                 domain:
                   - input_select
           default:
-          name: "Channel 3: Scroll wheel mode input_select"
+          name: "Kanal 3: Auswahlhelfer (input_select) für Modus"
           description: |-
-            For scroll wheel mode <dynamic> only, leave empty otherwise.
-            Create and choose an 'input_select' containing the scroll wheel modes you want to choose from dynamically, e.g.
+            Nur für den Modus <dynamic>, sonst leer lassen.
+            Wähle einen input_select-Helfer mit den gewünschten Modi, z. B.:
             - "lights: dim"
             - "lights: color temp only"
         scroll_wheel_mode_ext_ch3:
@@ -291,7 +291,7 @@ blueprint:
                 - "relaxed"
                 - "instant"
           default: "relaxed"
-          name: "Channel 3: Scroll wheel evaluation mode"
+          name: "Kanal 3: Scrollrad-Auswertung"
           description: |
             - <relaxed>: one action call after scrolling
             - <instant>: many action calls while scrolling
@@ -299,139 +299,138 @@ blueprint:
             Beware:
             - for <instant> mode the 9 hidden sensor entities of Bilresa device have to be enabled
         scroll_wheel_user_action_ch3:
-          name: "Channel 3: User defined scroll wheel action"
+          name: "Kanal 3: Benutzerdefinierte Scrollrad-Aktion"
           description: |
-            For scroll wheel mode <user defined> only
-            Exposed variables:
-            - <scroll_clicks>: for <instant> mode always 1, for <relaxed> mode number between 1 to 8
-            - <scroll_direction>: 'left' or 'right'
+            Nur für den Modus <user defined>
+            Verfügbare Variablen:
+            - <scroll_clicks>: bei <instant> immer 1, bei <relaxed> ca. 1 bis 8
+            - <scroll_direction>: 'left' oder 'right'
           default: []
           selector:
             action: {}
 
     # input selectors: global settings for all channels
     global_light_setting:
-      name: Global light settings
+      name: Globale Lichteinstellungen
       collapsed: true
       input:
         dim_step_pct:
-          name: Dimmer step percentage
-          description: "change in brightness in %"
+          name: Dimm-Schrittweite (%)
+          description: "Helligkeitsänderung in %"
           default: 10
           selector:
             number:
               mode: box
         dim_min_pct:
-          name: Minimum brightness
-          description: "minimum brightness in %"
+          name: Mindesthelligkeit (%)
+          description: "Minimale Helligkeit in %"
           default: 5
           selector:
             number:
               mode: box
         dim_turns_lights_on:
-          name: Dim turns lights on
+          name: Dimmen schaltet Licht ein
           description: |
-            allow scroll wheel (mode: dim) to turn lights on
+            Erlaubt es dem Scrollrad (Modus: Dimmen), Lichter einzuschalten
           default: false
           selector:
             boolean:
         min_color_temp:
-          name: Minimum color temperature
-          description: "minimum color temperature in K (for color_mode = color_temp)"
+          name: Minimale Farbtemperatur (K)
+          description: "Minimale Farbtemperatur in Kelvin (für color_mode = color_temp)"
           default: 2200
           selector:
             number:
               mode: box
         max_color_temp:
-          name: Maximum color temperature
-          description: "maximum color temperature in K (for color_mode = color_temp)"
+          name: Maximale Farbtemperatur (K)
+          description: "Maximale Farbtemperatur in Kelvin (für color_mode = color_temp)"
           default: 4000
           selector:
             number:
               mode: box
         color_temp_step:
-          name: Color temperature step
-          description: "change in color temperature in K (for color_mode = color_temp)"
+          name: Farbtemperatur-Schrittweite (K)
+          description: "Änderung der Farbtemperatur in Kelvin (für color_mode = color_temp)"
           default: 100
           selector:
             number:
               mode: box
         color_hue_step:
-          name: Color hue step
-          description: "change in color hue in degree (0..360) (for color_mode = color_hue)"
+          name: Farbton-Schrittweite (°)
+          description: "Änderung des Farbtons in Grad (0..360) (für color_mode = color_hue)"
           default: 6
           selector:
             number:
               mode: box
         color_saturation:
-          name: Color saturation
-          description: "color saturation in % (for color_mode = color_hue)"
+          name: Farbsättigung (%)
+          description: "Farbsättigung in % (für color_mode = color_hue)"
           default: 100
           selector:
             number:
               mode: box
         light_transition_duration:
-          name: Transition duration
-          description: "Controls the duration of transitions"
+          name: Übergangsdauer (s)
+          description: "Steuert die Dauer von Lichtübergängen"
           default: 0.5
           selector:
             number:
               mode: box
 
     global_media_setting:
-      name: Global media settings
+      name: Globale Medieneinstellungen
       collapsed: true
       input:
         volume_step_pct:
-          name: Media player volume step percentage
-          description: "change in volume in %"
+          name: Lautstärke-Schrittweite (%)
+          description: "Lautstärkeänderung in %"
           default: 3.5
           selector:
             number:
               mode: box
         volume_use_up_down_for_instant:
-          name: "Media player: use actions volume_up/volume_down for <instant> mode"
+          name: "Medienplayer: volume_up/volume_down im <instant>-Modus nutzen"
           description: |
-            <instant> mode uses standard actions volume_up/volume_down instead of <volume step percentage> by default
+            Nutzt im <instant>-Modus standardmäßig volume_up/volume_down statt der Schrittweite in %.
 
-            if this is to coarse disable this option and adjust the <volume step percentage> value to the lowest value which still changes the volume while scrolling in both directions
+            Falls zu grob, deaktivieren und die Schrittweite passend einstellen
           default: true
           selector:
             boolean:
         volume_max_pct:
-          name: Media player max volume percentage
-          description: "max volume in %"
+          name: Maximale Lautstärke (%)
+          description: "Maximale Lautstärke in %"
           default: 70
           selector:
             number:
               mode: box
 
     global_misc_setting:
-      name: Miscellaneous settings
+      name: Sonstige Einstellungen
       collapsed: true
       input:
         auto_reset_time_input_select_helpers:
-          name: Auto reset time for input_select helpers
+          name: Auto-Reset-Zeit für input_select-Helfer (s)
           description: |
-            auto reset time for input_select helpers if > 0
-            input_selects are reset to first selection
+            Setzt input_select-Helfer nach Ablauf (> 0) auf den ersten Eintrag zurück
           default: 0
           selector:
             number:
               mode: box
               step: 60
         on_hold_delay:
-          name: On hold delay
-          description: delay between separate action calls while on hold button
+          name: Halteverzögerung (s)
+          description: Verzögerung zwischen Aktionen bei gedrückter Taste
           default: 0.1
           selector:
             number:
               mode: box
               step: 0.1
         max_queued_automation_calls:
-          name: Max queued automation calls
+          name: Max. wartende Automatisierungsaufrufe
           description: |
-            Increase if you want to queue more automation calls for special cases
+            Erhöhen, wenn in Sonderfällen mehr Aufrufe in der Warteschlange liegen sollen
           default: 10
           selector:
             number:
