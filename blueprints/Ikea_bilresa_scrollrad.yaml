@@ -1,5 +1,5 @@
 blueprint:
-  name: ikea BILRESA Scrollrad
+  name: IKEA BILRESA Scrollrad
   description: |
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
     Version: 2026-12-30-v8 (Flache Sektionen für HA-Import + Trenner in Einstellungen)
@@ -514,3 +514,488 @@ blueprint:
           selector:
             number:
               mode: box
+alias: IKEA BILRESA Scrollrad
+mode: queued
+max: 10
+max_exceeded: silent
+
+triggers:
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_button_ch1 }}"
+    id: button_ch1
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_left_ch1 }}"
+    id: scroll_left_ch1
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_right_ch1 }}"
+    id: scroll_right_ch1
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_left_ext_ch1 }}"
+    id: scroll_left_ext_ch1
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_right_ext_ch1 }}"
+    id: scroll_right_ext_ch1
+
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_button_ch2 }}"
+    id: button_ch2
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_left_ch2 }}"
+    id: scroll_left_ch2
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_right_ch2 }}"
+    id: scroll_right_ch2
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_left_ext_ch2 }}"
+    id: scroll_left_ext_ch2
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_right_ext_ch2 }}"
+    id: scroll_right_ext_ch2
+
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_button_ch3 }}"
+    id: button_ch3
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_left_ch3 }}"
+    id: scroll_left_ch3
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_right_ch3 }}"
+    id: scroll_right_ch3
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_left_ext_ch3 }}"
+    id: scroll_left_ext_ch3
+  - trigger: event
+    event_type: state_changed
+    event_data:
+      entity_id: "{{ var_scroll_right_ext_ch3 }}"
+    id: scroll_right_ext_ch3
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% set old_s = trigger.event.data.old_state %}
+      {% set new_s = trigger.event.data.new_state %}
+      {{ new_s is not none
+         and new_s.state not in ['unknown', 'unavailable']
+         and (old_s is none or old_s.state not in ['unknown', 'unavailable']) }}
+
+actions:
+  - variables:
+      channel: >-
+        {% if trigger.id in ['button_ch1', 'scroll_left_ch1', 'scroll_right_ch1', 'scroll_left_ext_ch1', 'scroll_right_ext_ch1'] %}
+          ch1
+        {% elif trigger.id in ['button_ch2', 'scroll_left_ch2', 'scroll_right_ch2', 'scroll_left_ext_ch2', 'scroll_right_ext_ch2'] %}
+          ch2
+        {% elif trigger.id in ['button_ch3', 'scroll_left_ch3', 'scroll_right_ch3', 'scroll_left_ext_ch3', 'scroll_right_ext_ch3'] %}
+          ch3
+        {% endif %}
+  - choose:
+      # button click
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger.id == ('button_' ~ channel)
+                 and trigger.event.data.new_state.attributes.event_type | default('') == 'multi_press_1' }}
+        sequence:
+          - if: "{{ channel == 'ch1' }}"
+            then: !input click_action_ch1
+          - if: "{{ channel == 'ch2' }}"
+            then: !input click_action_ch2
+          - if: "{{ channel == 'ch3' }}"
+            then: !input click_action_ch3
+
+      # button double-click
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger.id == ('button_' ~ channel)
+                 and trigger.event.data.new_state.attributes.event_type | default('') == 'multi_press_2' }}
+        sequence:
+          - if: "{{ channel == 'ch1' }}"
+            then: !input double_click_action_ch1
+          - if: "{{ channel == 'ch2' }}"
+            then: !input double_click_action_ch2
+          - if: "{{ channel == 'ch3' }}"
+            then: !input double_click_action_ch3
+
+      # button triple-click
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger.id == ('button_' ~ channel)
+                 and trigger.event.data.new_state.attributes.event_type | default('') == 'multi_press_3' }}
+        sequence:
+          - if: "{{ channel == 'ch1' }}"
+            then: !input triple_click_action_ch1
+          - if: "{{ channel == 'ch2' }}"
+            then: !input triple_click_action_ch2
+          - if: "{{ channel == 'ch3' }}"
+            then: !input triple_click_action_ch3
+
+      # button long-press & on-hold
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger.id == ('button_' ~ channel)
+                 and trigger.event.data.new_state.attributes.event_type | default('') == 'long_press' }}
+        sequence:
+          - if: "{{ channel == 'ch1' }}"
+            then:
+              - sequence: !input long_click_action_ch1
+              - repeat:
+                  while: "{{ repeat.index < 100 and state_attr(var_button_ch1, 'event_type') == 'long_press' }}"
+                  sequence:
+                    - sequence: !input on_hold_action_ch1
+                    - delay: 0.1
+          - if: "{{ channel == 'ch2' }}"
+            then:
+              - sequence: !input long_click_action_ch2
+              - repeat:
+                  while: "{{ repeat.index < 100 and state_attr(var_button_ch2, 'event_type') == 'long_press' }}"
+                  sequence:
+                    - sequence: !input on_hold_action_ch2
+                    - delay: 0.1
+          - if: "{{ channel == 'ch3' }}"
+            then:
+              - sequence: !input long_click_action_ch3
+              - repeat:
+                  while: "{{ repeat.index < 100 and state_attr(var_button_ch3, 'event_type') == 'long_press' }}"
+                  sequence:
+                    - sequence: !input on_hold_action_ch3
+                    - delay: 0.1
+
+      # scroll wheel actions
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ (vars['scroll_wheel_mode_ext_' ~ channel] == 'relaxed'
+                  and (trigger.id == ('scroll_left_' ~ channel) or trigger.id == ('scroll_right_' ~ channel)))
+                 or
+                 (vars['scroll_wheel_mode_ext_' ~ channel] == 'instant'
+                  and (trigger.id == ('scroll_left_ext_' ~ channel) or trigger.id == ('scroll_right_ext_' ~ channel))
+                  and (trigger.event.data.new_state.state | string) == '1') }}
+        sequence:
+          - variables:
+              scroll_clicks: >-
+                {% if vars['scroll_wheel_mode_ext_' ~ channel] == 'relaxed' %}
+                  {{ trigger.event.data.new_state.attributes.totalNumberOfPressesCounted | default(1) | int(1) }}
+                {% else %}
+                  1
+                {% endif %}
+              scroll_direction: >-
+                {% if trigger.id in ['scroll_left_' ~ channel, 'scroll_left_ext_' ~ channel] %}
+                  left
+                {% else %}
+                  right
+                {% endif %}
+              active_targets: >-
+                {% if var_operating_mode == 'Audio' %}
+                  {{ vars['audio_targets_' ~ channel] }}
+                {% elif var_operating_mode == 'WLED' %}
+                  {{ vars['wled_targets_' ~ channel] }}
+                {% else %}
+                  {{ vars['targets_entities_' ~ channel] }}
+                {% endif %}
+              scroll_wheel_mode: >-
+                {% if var_operating_mode == 'Audio' %}
+                  media: volume control
+                {% elif var_operating_mode == 'WLED' %}
+                  lights: dim
+                {% elif vars['scroll_wheel_mode_' ~ channel] != 'dynamic: choose from input_select' %}
+                  {{ vars['scroll_wheel_mode_' ~ channel] }}
+                {% else %}
+                  {{ states(vars['scroll_wheel_mode_dynamic_' ~ channel]) }}
+                {% endif %}
+          - if:
+              - condition: template
+                value_template: "{{ scroll_wheel_mode == 'user defined' }}"
+            then:
+              - if: "{{ channel == 'ch1' }}"
+                then: !input scroll_wheel_user_action_ch1
+              - if: "{{ channel == 'ch2' }}"
+                then: !input scroll_wheel_user_action_ch2
+              - if: "{{ channel == 'ch3' }}"
+                then: !input scroll_wheel_user_action_ch3
+            else:
+              - repeat:
+                  for_each: "{{ active_targets }}"
+                  sequence:
+                    - choose:
+                        # lights: dim
+                        - conditions:
+                            - condition: template
+                              value_template: "{{ scroll_wheel_mode == 'lights: dim' }}"
+                          sequence:
+                            - if:
+                                - condition: template
+                                  value_template: >-
+                                    {{ is_state(repeat.item, 'on')
+                                       or (var_dim_turns_lights_on and scroll_direction == 'right') }}
+                              then:
+                                - if:
+                                    - condition: template
+                                      value_template: "{{ is_state(repeat.item, 'on') }}"
+                                  then:
+                                    - action: light.turn_on
+                                      target:
+                                        entity_id: "{{ repeat.item }}"
+                                      data:
+                                        brightness_step_pct: >-
+                                          {% set cur_b = state_attr(repeat.item, 'brightness') | float(0) %}
+                                          {% set cur_pct = cur_b * 100 / 255 %}
+                                          {% if scroll_direction == 'right' %}
+                                            {{ scroll_clicks * var_dim_step_pct }}
+                                          {% else %}
+                                            {% set step_down = [scroll_clicks * var_dim_step_pct, cur_pct - var_min_pct] | min %}
+                                            {{ -1 * ([step_down, 0] | max) }}
+                                          {% endif %}
+                                        transition: "{{ 0 if var_operating_mode == 'WLED' else var_light_transition_duration }}"
+                                  else:
+                                    - action: light.turn_on
+                                      target:
+                                        entity_id: "{{ repeat.item }}"
+                                      data:
+                                        transition: "{{ 0 if var_operating_mode == 'WLED' else var_light_transition_duration }}"
+
+                        # lights: color temp
+                        - conditions:
+                            - condition: template
+                              value_template: >-
+                                {{ scroll_wheel_mode == 'lights: color temp only'
+                                   or (scroll_wheel_mode == 'lights: color temp and color hue'
+                                       and state_attr(repeat.item, 'color_temp_kelvin') is not none) }}
+                          sequence:
+                            - action: light.turn_on
+                              target:
+                                entity_id: "{{ repeat.item }}"
+                              data:
+                                transition: "{{ var_light_transition_duration }}"
+                                color_temp_kelvin: >-
+                                  {% set cur_k = state_attr(repeat.item, 'color_temp_kelvin') %}
+                                  {% set step_k = var_color_temp_step * scroll_clicks %}
+                                  {% if cur_k is none %}
+                                    {{ var_max_color_temp }}
+                                  {% elif scroll_direction == 'left' %}
+                                    {{ [cur_k - step_k, var_min_color_temp] | max }}
+                                  {% else %}
+                                    {{ [cur_k + step_k, var_max_color_temp] | min }}
+                                  {% endif %}
+
+                        # lights: color hue
+                        - conditions:
+                            - condition: template
+                              value_template: >-
+                                {{ scroll_wheel_mode == 'lights: color hue only'
+                                   or (scroll_wheel_mode == 'lights: color temp and color hue'
+                                       and state_attr(repeat.item, 'color_temp_kelvin') is none) }}
+                          sequence:
+                            - action: light.turn_on
+                              target:
+                                entity_id: "{{ repeat.item }}"
+                              data:
+                                transition: "{{ var_light_transition_duration }}"
+                                hs_color:
+                                  - >-
+                                    {% set hs = state_attr(repeat.item, 'hs_color') %}
+                                    {% set cur_h = (hs[0] if hs is not none and hs | length > 0 else 0) | float(0) %}
+                                    {% set step_h = var_color_hue_step * scroll_clicks %}
+                                    {% if scroll_direction == 'left' %}
+                                      {{ (cur_h - step_h) % 360 }}
+                                    {% else %}
+                                      {{ (cur_h + step_h) % 360 }}
+                                    {% endif %}
+                                  - "{{ var_color_saturation | float(100) }}"
+
+                        # media: volume control
+                        - conditions:
+                            - condition: template
+                              value_template: >-
+                                {{ scroll_wheel_mode == 'media: volume control'
+                                   and (is_state(repeat.item, 'playing') or is_state(repeat.item, 'on') or is_state(repeat.item, 'idle') or is_state(repeat.item, 'paused')) }}
+                          sequence:
+                            - if:
+                                - condition: template
+                                  value_template: >-
+                                    {{ vars['scroll_wheel_mode_ext_' ~ channel] == 'relaxed'
+                                       or not var_volume_use_up_down_for_instant }}
+                              then:
+                                - action: media_player.volume_set
+                                  target:
+                                    entity_id: "{{ repeat.item }}"
+                                  data:
+                                    volume_level: >-
+                                      {% set cur_v = state_attr(repeat.item, 'volume_level') | float(0) %}
+                                      {{ ([[cur_v * 100 + iif(scroll_direction == 'right', 1, -1) * scroll_clicks * var_volume_step_pct, var_volume_max_pct] | min, 0] | max) / 100 }}
+                              else:
+                                - if:
+                                    - condition: template
+                                      value_template: "{{ scroll_direction == 'left' }}"
+                                  then:
+                                    - action: media_player.volume_down
+                                      target:
+                                        entity_id: "{{ repeat.item }}"
+                                  else:
+                                    - if:
+                                        - condition: template
+                                          value_template: "{{ (state_attr(repeat.item, 'volume_level') | float(0)) * 100 < var_volume_max_pct }}"
+                                      then:
+                                        - action: media_player.volume_up
+                                          target:
+                                            entity_id: "{{ repeat.item }}"
+
+variables:
+  var_operating_mode: !input operating_mode
+  vars:
+    targets_entities_ch1: !input scroll_wheel_target_ch1
+    targets_entities_ch2: !input scroll_wheel_target_ch2
+    targets_entities_ch3: !input scroll_wheel_target_ch3
+    audio_targets_ch1: !input audio_target_ch1
+    audio_targets_ch2: !input audio_target_ch2
+    audio_targets_ch3: !input audio_target_ch3
+    wled_targets_ch1: !input wled_target_ch1
+    wled_targets_ch2: !input wled_target_ch2
+    wled_targets_ch3: !input wled_target_ch3
+    scroll_wheel_mode_ch1: !input scroll_wheel_mode_ch1
+    scroll_wheel_mode_ch2: !input scroll_wheel_mode_ch2
+    scroll_wheel_mode_ch3: !input scroll_wheel_mode_ch3
+    scroll_wheel_mode_ext_ch1: !input scroll_wheel_mode_ext_ch1
+    scroll_wheel_mode_ext_ch2: !input scroll_wheel_mode_ext_ch2
+    scroll_wheel_mode_ext_ch3: !input scroll_wheel_mode_ext_ch3
+    scroll_wheel_mode_dynamic_ch1: !input scroll_wheel_mode_dynamic_ch1
+    scroll_wheel_mode_dynamic_ch2: !input scroll_wheel_mode_dynamic_ch2
+    scroll_wheel_mode_dynamic_ch3: !input scroll_wheel_mode_dynamic_ch3
+  var_min_pct: !input dim_min_pct
+  var_dim_step_pct: !input dim_step_pct
+  var_dim_turns_lights_on: !input dim_turns_lights_on
+  var_color_hue_step: !input color_hue_step
+  var_color_saturation: !input color_saturation
+  var_min_color_temp: !input min_color_temp
+  var_max_color_temp: !input max_color_temp
+  var_color_temp_step: !input color_temp_step
+  var_light_transition_duration: !input light_transition_duration
+  var_volume_step_pct: !input volume_step_pct
+  var_volume_max_pct: !input volume_max_pct
+  var_volume_use_up_down_for_instant: !input volume_use_up_down_for_instant
+
+trigger_variables:
+  var_remote: !input remote
+  var_button_ch1: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_3(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_left_ch1: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_2(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_right_ch1: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_1(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_left_ext_ch1: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^sensor\..+_2(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_right_ext_ch1: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^sensor\..+_1(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+
+  var_button_ch2: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_6(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_left_ch2: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_5(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_right_ch2: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_4(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_left_ext_ch2: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^sensor\..+_5(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_right_ext_ch2: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^sensor\..+_4(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+
+  var_button_ch3: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_9(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_left_ch3: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_8(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_right_ch3: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^event\..+_7(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_left_ext_ch3: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^sensor\..+_8(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
+  var_scroll_right_ext_ch3: >-
+    {% set ns = namespace(found='') %}
+    {% for item in device_entities(var_remote) %}
+      {% if item | regex_match('^sensor\..+_7(_|$)') %}{% set ns.found = item %}{% endif %}
+    {% endfor %}
+    {{ ns.found }}
