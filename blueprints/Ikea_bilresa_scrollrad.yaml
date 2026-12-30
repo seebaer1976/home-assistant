@@ -4,8 +4,8 @@ blueprint:
     Blueprint für die IKEA BILRESA Matter-Fernbedienung (Tasten und Scrollrad für 3 Kanäle)
     Betriebsmodi Licht/Audio/WLED
     
-    Version: 2026-12-30-v11
-    (Eigene WLED-Einstellungen ergänzt: Übergangsdauer, Mindesthelligkeit, Preset/Playlist)
+    Version: 2026-12-30-v12
+    (WLED Preset-Auswahl-Entität in Einstellungen – WLED ergänzt)
     
     Info: https://github.com/seebaer1976/home-assistant/blob/main/blueprints/Ikea_bilresa_scrollrad.yaml
   domain: automation
@@ -686,6 +686,15 @@ blueprint:
               min: 0
               max: 100
               step: 1
+        wled_preset_entity:
+          name: "WLED: Preset-Auswahl (Entität)"
+          description: "Wählt die select.*_preset-Entität eines WLED-Geräts (Optionen erscheinen im Aktionsschritt select.select_option)"
+          default:
+          selector:
+            entity:
+              filter:
+                - integration: wled
+                  domain: select
         wled_default_preset:
           name: "WLED: Standard-Preset (ID)"
           description: "Optionales WLED-Preset (0 = kein automatisches Preset)"
@@ -1172,6 +1181,7 @@ variables:
   var_light_transition_duration: !input light_transition_duration
   var_wled_transition_duration: !input wled_transition_duration
   var_wled_min_pct: !input wled_min_pct
+  var_wled_preset_entity: !input wled_preset_entity
   var_wled_default_preset: !input wled_default_preset
   var_volume_step_pct: !input volume_step_pct
   var_volume_max_pct: !input volume_max_pct
